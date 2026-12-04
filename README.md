@@ -1,284 +1,226 @@
-<!--
-  SETUP: find & replace these placeholders
-  YOUR-USERNAME           -> your GitHub username
-  YOUR-REPO-1 / 2 / 3     -> your repository names
-  YOUR-LINKEDIN           -> your LinkedIn handle
-  YOUR-EMAIL@example.com  -> your email
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280">
+  <defs>
+    <!-- Deep Night to Horizon Bloom Sky -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050816" />
+      <stop offset="45%" stop-color="#0D1F4B" />
+      <stop offset="78%" stop-color="#1E5F9E" />
+      <stop offset="100%" stop-color="#8CF5FF" />
+    </linearGradient>
 
-  NOTE: the stats cards use public instances that are best-effort. If one shows
-  "Something went wrong", self-host github-readme-stats and swap the domain.
--->
+    <!-- Intense Horizon Bloom -->
+    <radialGradient id="horizonBloom" cx="50%" cy="76%" r="55%">
+      <stop offset="0%" stop-color="#FFF9C4" stop-opacity="0.95" />
+      <stop offset="28%" stop-color="#64FFDA" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#2979FF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#0D1F4B" stop-opacity="0" />
+    </radialGradient>
 
-<a name="top"></a>
+    <!-- Rising Overworld Planet / Moon Bloom -->
+    <radialGradient id="planetGlow" cx="84%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#69F0AE" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#40C4FF" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0D1F4B" stop-opacity="0" />
+    </radialGradient>
 
-<div align="center">
+    <!-- Torch & Firefly Bloom -->
+    <radialGradient id="warmBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE082" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#FF9100" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FF9100" stop-opacity="0" />
+    </radialGradient>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:0B3C5D,55:1B4F72,100:2E86C1&section=header&text=SARTHAK%20PARDESHI&fontSize=54&fontColor=F3E5C3&fontAlignY=36&desc=Navigating%20the%20Grand%20Line%20of%20Code&descSize=20&descAlignY=58&animation=fadeIn" width="100%" alt="Sarthak Pardeshi - Navigating the Grand Line of Code" />
+    <radialGradient id="cyanBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A7FFEB" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+    </radialGradient>
 
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=15&duration=3200&pause=900&color=3B2314&background=F3E5C3&center=true&vCenter=true&width=640&height=60&lines=THE+CAPTAIN+HAS+ARRIVED;Computer+Engineering+Student;Aspiring+Software+Engineer;Hunting+the+One+Piece+of+clean+code" alt="Typing animation: The captain has arrived. Computer Engineering Student. Aspiring Software Engineer." />
+    <!-- SVG Bloom Filter -->
+    <filter id="bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
 
-<h3>Captain Sarthak Pardeshi<br><sub>Helmsman of the Thousand Commits · Hunter of Bugs · Seeker of the One Piece</sub></h3>
+  <style>
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0px); opacity: 0.6; }
+      50% { transform: translateY(-8px); opacity: 1; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    .star1 { animation: twinkle 2.2s infinite ease-in-out; }
+    .star2 { animation: twinkle 3.1s infinite ease-in-out 0.7s; }
+    .star3 { animation: twinkle 1.8s infinite ease-in-out 1.1s; }
+    .firefly1 { animation: floatUp 3.2s infinite ease-in-out; }
+    .firefly2 { animation: floatUp 4.1s infinite ease-in-out 1.2s; }
+    .firefly3 { animation: floatUp 2.7s infinite ease-in-out 0.5s; }
+    .pulse { animation: pulseGlow 2.5s infinite ease-in-out; }
+  </style>
 
-</div>
+  <!-- 1. Sky Background & Atmospheric Bloom -->
+  <rect width="900" height="280" fill="url(#sky)" />
+  <rect width="900" height="280" fill="url(#planetGlow)" class="pulse" />
+  <rect width="900" height="280" fill="url(#horizonBloom)" />
 
-```text
-              ████████████
-            ████████████████
-            ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-      ████████████████████████████
-        ████████████████████████
-          ████████████████████
-        ████████████████████████
-        ████      ████      ████
-        ████      ████      ████
-        ██████████    ██████████
-          ████████████████████
-            ████  ████  ████
-            ████  ████  ████
-              ████████████
+  <!-- 2. Giant Rising Pixelated Minecraft World (Right Horizon) -->
+  <g shape-rendering="crispEdges">
+    <!-- Atmospheric Rim -->
+    <circle cx="775" cy="128" r="144" fill="#80D8FF" opacity="0.35" filter="url(#bloom)" />
+    <circle cx="775" cy="128" r="136" fill="#1E88E5" />
+    <!-- Pixelated Continents on the Planet -->
+    <g fill="#43A047">
+      <rect x="690" y="32" width="64" height="24" />
+      <rect x="674" y="56" width="96" height="32" />
+      <rect x="662" y="88" width="72" height="28" />
+      <rect x="750" y="96" width="84" height="36" />
+      <rect x="780" y="132" width="90" height="44" />
+      <rect x="684" y="148" width="64" height="32" />
+    </g>
+    <g fill="#76FF03" opacity="0.85">
+      <rect x="698" y="40" width="32" height="12" />
+      <rect x="682" y="64" width="48" height="16" />
+      <rect x="766" y="104" width="44" height="16" />
+      <rect x="796" y="144" width="48" height="20" />
+    </g>
+    <!-- Pixel Cloud Bands on Planet -->
+    <g fill="#FFFFFF" opacity="0.45">
+      <rect x="654" y="76" width="56" height="8" />
+      <rect x="730" y="52" width="68" height="8" />
+      <rect x="712" y="128" width="72" height="10" />
+    </g>
+  </g>
 
-╔══════════════════════════════════════╗
-║ PLAYER STATUS                        ║
-╠══════════════════════════════════════╣
-║ NAME  : Sarthak Pardeshi             ║
-║ CLASS : Computer Engineering Student ║
-║ GOAL  : Aspiring Software Engineer   ║
-║ REALM : India                        ║
-║ QUEST : Learn. Build. Ship. Repeat.  ║
-║ HP [██████████]  MP [████████░░]     ║
-║ XP [██████░░░░]  NEXT LV: SDE        ║
-╚══════════════════════════════════════╝
-```
+  <!-- 3. Blooming Pixel Stars (4-Point Pixel Crosses) -->
+  <g shape-rendering="crispEdges" filter="url(#bloom)">
+    <!-- Star A -->
+    <g class="star1" fill="#FFFDE7">
+      <rect x="116" y="42" width="4" height="12" />
+      <rect x="112" y="46" width="12" height="4" />
+    </g>
+    <!-- Star B -->
+    <g class="star2" fill="#FFF3B0">
+      <rect x="268" y="28" width="4" height="16" />
+      <rect x="262" y="34" width="16" height="4" />
+    </g>
+    <!-- Star C -->
+    <g class="star3" fill="#B3E5FC">
+      <rect x="432" y="50" width="4" height="12" />
+      <rect x="428" y="54" width="12" height="4" />
+    </g>
+    <!-- Star D -->
+    <g class="star1" fill="#FFE082">
+      <rect x="548" y="26" width="4" height="12" />
+      <rect x="544" y="30" width="12" height="4" />
+    </g>
+    <!-- Small Pixel Stars -->
+    <g fill="#FFFFFF">
+      <rect class="star2" x="64" y="78" width="4" height="4" />
+      <rect class="star3" x="188" y="88" width="4" height="4" />
+      <rect class="star1" x="344" y="64" width="4" height="4" />
+      <rect class="star2" x="498" y="84" width="4" height="4" />
+      <rect class="star3" x="612" y="58" width="4" height="4" />
+      <rect class="star1" x="842" y="32" width="4" height="4" />
+    </g>
+  </g>
 
-<p align="center">
-  <b>Ahoy, fellow traveler!</b> I'm a Computer Engineering student from India who treats every project like an island on the Grand Line: explore it, survive it, and sail home with the treasure.<br>
-  I'm drawn to <b>software development</b>, <b>artificial intelligence</b>, <b>machine learning</b>, <b>automation</b>, and the quiet joy of solving a problem that looked impossible an hour ago.
-</p>
+  <!-- 4. Bright Horizon Light Strip -->
+  <rect x="0" y="196" width="900" height="16" fill="#E0F7FA" opacity="0.65" filter="url(#bloom)" />
+  <rect x="260" y="200" width="380" height="10" fill="#FFFDE7" opacity="0.9" filter="url(#bloom)" />
 
-<p align="center">
-  <a href="#wanted"><img src="https://img.shields.io/badge/-WANTED-3B2314?style=for-the-badge" alt="Wanted"></a>
-  <a href="#crew"><img src="https://img.shields.io/badge/-CREW-1B4F72?style=for-the-badge" alt="Crew"></a>
-  <a href="#log"><img src="https://img.shields.io/badge/-LOG-3B2314?style=for-the-badge" alt="Log"></a>
-  <a href="#treasure"><img src="https://img.shields.io/badge/-TREASURE-1B4F72?style=for-the-badge" alt="Treasure"></a>
-  <a href="#stats"><img src="https://img.shields.io/badge/-STATS-3B2314?style=for-the-badge" alt="Stats"></a>
-  <a href="#contact"><img src="https://img.shields.io/badge/-CONTACT-1B4F72?style=for-the-badge" alt="Contact"></a>
-</p>
+  <!-- 5. Distant Pixel Tree Silhouettes -->
+  <g shape-rendering="crispEdges" fill="#102E26">
+    <rect x="48" y="176" width="12" height="32" />
+    <rect x="32" y="152" width="44" height="28" />
+    <rect x="136" y="182" width="10" height="26" />
+    <rect x="122" y="162" width="38" height="22" />
+    <rect x="780" y="174" width="12" height="34" />
+    <rect x="762" y="148" width="48" height="28" />
+  </g>
 
-<p align="center">· · · · · · · · · · · · ✕ · · · · · · · · · · · ·</p>
+  <!-- 6. Steve Silhouette Standing Against the Horizon Bloom -->
+  <g shape-rendering="crispEdges" transform="translate(438, 174)">
+    <!-- Rim Light Aura -->
+    <rect x="4" y="-2" width="20" height="46" fill="#FFF9C4" opacity="0.35" filter="url(#bloom)" />
+    <!-- Silhouette -->
+    <rect x="6" y="0" width="14" height="14" fill="#0B192C" />
+    <rect x="6" y="14" width="14" height="16" fill="#0E2439" />
+    <rect x="2" y="14" width="4" height="14" fill="#0B192C" />
+    <rect x="20" y="14" width="4" height="14" fill="#0B192C" />
+    <rect x="6" y="30" width="6" height="14" fill="#08121E" />
+    <rect x="14" y="30" width="6" height="14" fill="#08121E" />
+  </g>
 
-<!-- ═════════════ CHAPTER 01 · WANTED POSTER ═════════════ -->
+  <!-- 7. Lush Pixelated Tall Grass Meadow & Minecraft Terrain -->
+  <g shape-rendering="crispEdges">
+    <!-- Base Meadow -->
+    <rect x="0" y="208" width="900" height="18" fill="#2E7D32" />
+    <rect x="0" y="226" width="900" height="24" fill="#1B5E20" />
+    <rect x="0" y="250" width="900" height="30" fill="#103A18" />
 
-<a name="wanted"></a>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=3B2314&height=64&section=header&text=CHAPTER%2001%20-%20THE%20WANTED%20POSTER&fontSize=26&fontColor=D4A017" width="100%" alt="Chapter 01 - The Wanted Poster" />
-</p>
+    <!-- Pixel Grass Blades (Layered) -->
+    <g fill="#4CAF50">
+      <rect x="16" y="200" width="6" height="14" />
+      <rect x="44" y="204" width="6" height="12" />
+      <rect x="86" y="198" width="6" height="16" />
+      <rect x="148" y="202" width="6" height="14" />
+      <rect x="212" y="200" width="6" height="16" />
+      <rect x="294" y="204" width="6" height="12" />
+      <rect x="372" y="202" width="6" height="14" />
+      <rect x="518" y="200" width="6" height="16" />
+      <rect x="596" y="204" width="6" height="12" />
+      <rect x="674" y="198" width="6" height="16" />
+      <rect x="748" y="202" width="6" height="14" />
+      <rect x="836" y="200" width="6" height="16" />
+    </g>
+    <g fill="#76FF03" opacity="0.65">
+      <rect x="340" y="208" width="10" height="6" />
+      <rect x="412" y="208" width="16" height="6" />
+      <rect x="470" y="208" width="14" height="6" />
+      <rect x="542" y="208" width="10" height="6" />
+    </g>
 
-<!-- Poster is built from your GitHub avatar. Make sure YOUR-USERNAME is correct. -->
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://placehold.co/420x84/F3E5C3/3B2314/png?text=WANTED&font=playfair-display" width="420" alt="WANTED"><br>
-      <img src="https://github.com/YOUR-USERNAME.png?size=420" width="420" alt="Portrait of Sarthak Pardeshi"><br>
-      <img src="https://placehold.co/420x34/F3E5C3/3B2314/png?text=DEAD+OR+ALIVE&font=playfair-display" width="420" alt="Dead or Alive"><br>
-      <img src="https://placehold.co/420x56/F3E5C3/3B2314/png?text=SARTHAK+PARDESHI&font=playfair-display" width="420" alt="Sarthak Pardeshi"><br>
-      <img src="https://placehold.co/420x30/F3E5C3/5C3A1E/png?text=THE+SUN+GOD+OF+THE+TERMINAL&font=playfair-display" width="420" alt="Alias: The Sun God of the Terminal"><br>
-      <img src="https://placehold.co/420x62/D4A017/3B2314/png?text=2,147,483,647+BERRIES&font=playfair-display" width="420" alt="Bounty: 2,147,483,647 berries"><br>
-      <sub><b>Bounty = Integer.MAX_VALUE.</b> Any higher and it overflows.</sub>
-    </td>
-  </tr>
-</table>
+    <!-- Glowing Pixel Wildflowers & Lanterns in the Grass -->
+    <g filter="url(#bloom)">
+      <rect x="72" y="242" width="6" height="6" fill="#FFAB00" />
+      <rect x="164" y="256" width="6" height="6" fill="#40C4FF" />
+      <rect x="248" y="236" width="6" height="6" fill="#FFEA00" />
+      <rect x="332" y="260" width="6" height="6" fill="#FF5252" />
+      <rect x="564" y="244" width="6" height="6" fill="#69F0AE" />
+      <rect x="652" y="258" width="6" height="6" fill="#FFAB00" />
+      <rect x="738" y="238" width="6" height="6" fill="#40C4FF" />
+      <rect x="824" y="252" width="6" height="6" fill="#FFEA00" />
+    </g>
+  </g>
 
-<table align="center">
-  <tr><td><b>Wanted for</b></td><td>Unpunished crimes against bugs, and a sleep schedule that never recovered</td></tr>
-  <tr><td><b>Devil Fruit</b></td><td>The Code-Code Fruit (weakness: tutorial hell, you cannot swim in it)</td></tr>
-  <tr><td><b>Haki</b></td><td>Observation: reading stack traces · Armament: writing tests · Conqueror's: surviving code review</td></tr>
-  <tr><td><b>Last seen</b></td><td>India, sailing toward the islands of AI and ML</td></tr>
-  <tr><td><b>Threat level</b></td><td>Rookie Supernova, rising fast</td></tr>
-</table>
+  <!-- 8. Animated Floating Fireflies with Soft Bloom -->
+  <g class="firefly1">
+    <circle cx="195" cy="188" r="18" fill="url(#warmBloom)" />
+    <rect x="193" y="186" width="4" height="4" fill="#FFFDE7" shape-rendering="crispEdges" />
+  </g>
+  <g class="firefly2">
+    <circle cx="628" cy="182" r="20" fill="url(#warmBloom)" />
+    <rect x="626" y="180" width="4" height="4" fill="#FFFDE7" shape-rendering="crispEdges" />
+  </g>
+  <g class="firefly3">
+    <circle cx="318" cy="196" r="16" fill="url(#cyanBloom)" />
+    <rect x="316" y="194" width="4" height="4" fill="#E0F7FA" shape-rendering="crispEdges" />
+  </g>
+  <g class="firefly1">
+    <circle cx="718" cy="194" r="16" fill="url(#cyanBloom)" />
+    <rect x="716" y="192" width="4" height="4" fill="#E0F7FA" shape-rendering="crispEdges" />
+  </g>
 
-<p align="center">· · · · · · · · · · · · ✕ · · · · · · · · · · · ·</p>
-
-<!-- ═════════════ CHAPTER 02 · PIRATE CREW ═════════════ -->
-
-<a name="crew"></a>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=3B2314&height=64&section=header&text=CHAPTER%2002%20-%20MY%20PIRATE%20CREW&fontSize=26&fontColor=D4A017" width="100%" alt="Chapter 02 - My Pirate Crew" />
-</p>
-
-<h3 align="center">Navigators <sub>· Languages</sub></h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-</p>
-
-<h3 align="center">Shipwrights <sub>· Frameworks &amp; Runtime</sub></h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
-</p>
-
-<h3 align="center">Cargo Hold <sub>· Data &amp; Streaming</sub></h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
-  <img src="https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Apache Kafka">
-</p>
-
-<h3 align="center">Alchemists <sub>· AI &amp; Machine Learning</sub></h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow">
-  <img src="https://img.shields.io/badge/-Machine_Learning-1B4F72?style=for-the-badge" alt="Machine Learning">
-  <img src="https://img.shields.io/badge/-Artificial_Intelligence-1B4F72?style=for-the-badge" alt="Artificial Intelligence">
-</p>
-
-<h3 align="center">Quartermasters <sub>· Tools &amp; Workflow</sub></h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-</p>
-
-<h3 align="center">Haki <sub>· Core Skills</sub></h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/-Problem_Solving-3B2314?style=for-the-badge" alt="Problem Solving">
-  <img src="https://img.shields.io/badge/-Automation-3B2314?style=for-the-badge" alt="Automation">
-  <img src="https://img.shields.io/badge/-Data_Structures_%26_Algorithms-D4A017?style=for-the-badge" alt="Data Structures and Algorithms">
-</p>
-
-<p align="center">· · · · · · · · · · · · ✕ · · · · · · · · · · · ·</p>
-
-<!-- ═════════════ CHAPTER 03 · ADVENTURE LOG ═════════════ -->
-
-<a name="log"></a>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=3B2314&height=64&section=header&text=CHAPTER%2003%20-%20THE%20ADVENTURE%20LOG&fontSize=26&fontColor=D4A017" width="100%" alt="Chapter 03 - The Adventure Log" />
-</p>
-
-> **Captain's Log, entry 001.** The sea is wide, the compiler is moody, and the map keeps changing. Spirits remain high.
-
-<h3 align="center">Current Heading <sub>· the learning journey</sub></h3>
-
-<!-- EDIT: change the fill (█ filled, ░ empty) and the percentage as you progress -->
-```text
- LOG POSE ─ CURRENT HEADINGS
- ──────────────────────────────────
- Java DSA         [██████░░░░]  60%
- Machine Learning [████░░░░░░]  40%
- AI Fundamentals  [███░░░░░░░]  30%
- Full Stack Dev   [█████░░░░░]  50%
-```
-
-<h3 align="center">Voyages Completed <sub>· projects built</sub></h3>
-
-| Voyage | Cargo | Status |
-|:--|:--|:--|
-| I | [The Log Pose](https://github.com/YOUR-USERNAME/YOUR-REPO-1) · AI / ML | Docked |
-| II | [Thousand Sunny](https://github.com/YOUR-USERNAME/YOUR-REPO-2) · full-stack | Docked |
-| III | [Poneglyph Decoder](https://github.com/YOUR-USERNAME/YOUR-REPO-3) · automation &amp; streaming | At sea |
-
-<h3 align="center">Uncharted Waters <sub>· technologies I'm exploring</sub></h3>
-
-| Island | What waits there |
-|:--|:--|
-| Apache Kafka | Event streams that move like ocean currents |
-| TensorFlow | Teaching machines to read the ancient texts |
-| Automation | Letting scripts swab the deck while I chart the course |
-| Full Stack | Building a ship of my own with React, Node.js and MongoDB |
-
-<p align="center">· · · · · · · · · · · · ✕ · · · · · · · · · · · ·</p>
-
-<!-- ═════════════ CHAPTER 04 · TREASURE CHEST ═════════════ -->
-
-<a name="treasure"></a>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=3B2314&height=64&section=header&text=CHAPTER%2004%20-%20THE%20TREASURE%20CHEST&fontSize=26&fontColor=D4A017" width="100%" alt="Chapter 04 - The Treasure Chest" />
-</p>
-
-<!-- EDIT: swap names, descriptions, stack badges and repo links for your real projects -->
-<table width="100%">
-  <tr>
-    <td>
-      <a href="https://github.com/YOUR-USERNAME/YOUR-REPO-1"><img src="https://img.shields.io/badge/TREASURE-No._01_%C2%B7_LEGENDARY-D4A017?style=for-the-badge&labelColor=3B2314" alt="Treasure No. 01, Legendary"></a>
-      <h3>The Log Pose</h3>
-      <p><i>A compass that always points to the next island.</i> Describe your AI / ML project here: what it predicts, what data it sails through, and what it taught you.</p>
-      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-      <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow"><br><br>
-      <a href="https://github.com/YOUR-USERNAME/YOUR-REPO-1"><img src="https://img.shields.io/badge/-OPEN_THE_CHEST_%E2%86%92-1B4F72?style=for-the-badge" alt="Open repository"></a>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <a href="https://github.com/YOUR-USERNAME/YOUR-REPO-2"><img src="https://img.shields.io/badge/TREASURE-No._02_%C2%B7_RARE-D4A017?style=for-the-badge&labelColor=3B2314" alt="Treasure No. 02, Rare"></a>
-      <h3>Thousand Sunny</h3>
-      <p><i>A sturdy ship that carries every feature safely to shore.</i> Describe your full-stack app here: who it serves, the problem it solves, and the feature you're proudest of.</p>
-      <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React">
-      <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
-      <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"><br><br>
-      <a href="https://github.com/YOUR-USERNAME/YOUR-REPO-2"><img src="https://img.shields.io/badge/-OPEN_THE_CHEST_%E2%86%92-1B4F72?style=for-the-badge" alt="Open repository"></a>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <a href="https://github.com/YOUR-USERNAME/YOUR-REPO-3"><img src="https://img.shields.io/badge/TREASURE-No._03_%C2%B7_UNCOMMON-D4A017?style=for-the-badge&labelColor=3B2314" alt="Treasure No. 03, Uncommon"></a>
-      <h3>Poneglyph Decoder</h3>
-      <p><i>Ancient data streams go in, readable insight comes out.</i> Describe your automation or streaming project here: what it automates and how much time it saves the crew.</p>
-      <img src="https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white" alt="Apache Kafka">
-      <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java"><br><br>
-      <a href="https://github.com/YOUR-USERNAME/YOUR-REPO-3"><img src="https://img.shields.io/badge/-OPEN_THE_CHEST_%E2%86%92-1B4F72?style=for-the-badge" alt="Open repository"></a>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="https://github.com/YOUR-USERNAME?tab=repositories"><img src="https://img.shields.io/badge/-VIEW_THE_FULL_TREASURY-3B2314?style=for-the-badge" alt="View all repositories"></a>
-</p>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1B4F72,100:2E86C1&height=90&section=footer" width="100%" alt="Ocean waves" />
-
-<!-- ═════════════ CHAPTER 05 · SEA CHART (STATS) ═════════════ -->
-
-<a name="stats"></a>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=3B2314&height=64&section=header&text=CHAPTER%2005%20-%20THE%20SEA%20CHART&fontSize=26&fontColor=D4A017" width="100%" alt="Chapter 05 - The Sea Chart" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=YOUR-USERNAME&show_icons=true&include_all_commits=true&bg_color=F3E5C3&title_color=3B2314&text_color=3B2314&icon_color=1B4F72&ring_color=C9A227&border_color=3B2314&custom_title=Bounty%20Ledger" width="420" alt="GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR-USERNAME&layout=compact&langs_count=8&bg_color=F3E5C3&title_color=3B2314&text_color=3B2314&border_color=3B2314&custom_title=Cargo%20Hold%20Languages" width="420" alt="Most used languages" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=YOUR-USERNAME&background=F3E5C3&border=3B2314&stroke=3B2314&ring=1B4F72&fire=C0392B&currStreakNum=3B2314&currStreakLabel=1B4F72&sideNums=3B2314&sideLabels=5C3A1E&dates=5C3A1E" width="440" alt="GitHub contribution streak" />
-</p>
-
-<p align="center">· · · · · · · · · · · · ✕ · · · · · · · · · · · ·</p>
-
-<!-- ═════════════ CHAPTER 06 · CONTACT ═════════════ -->
-
-<a name="contact"></a>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=3B2314&height=64&section=header&text=CHAPTER%2006%20-%20SEND%20A%20DEN%20DEN%20MUSHI&fontSize=26&fontColor=D4A017" width="100%" alt="Chapter 06 - Send a Den Den Mushi" />
-</p>
-
-```text
-┌──────────────────────────────────────┐
-│ Den Den Mushi is ringing...          │
-│ ▶ Collaborate on a project           │
-│   Talk AI, ML, or automation         │
-│   Trade DSA problems                 │
-│   Ask about my projects              │
-└──────────────────────────────────────┘
-```
-
-<p align="center">
-  <a href="https://github.com/YOUR-USERNAME"><img src="https://img.shields.io/badge/-%E2%96%B6%20GITHUB-3B2314?style=for-the-badge" alt="GitHub"></a>
-  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/"><img src="https://img.shields.io/badge/-%E2%96%B6%20LINKEDIN-1B4F72?style=for-the-badge" alt="LinkedIn"></a>
-  <a href="mailto:YOUR-EMAIL@example.com"><img src="https://img.shields.io/badge/-%E2%96%B6%20EMAIL-D4A017?style=for-the-badge" alt="Email"></a>
-</p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=YOUR-USERNAME&label=SAILORS%20SPOTTED&color=D4A017&style=for-the-badge" alt="Profile views" />
-</p>
-
-<p align="center"><a href="#top">▲ Back to the crow's nest</a></p>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2E86C1,100:0B3C5D&height=150&section=footer&text=See%20you%20on%20the%20Grand%20Line&fontSize=24&fontColor=F3E5C3&fontAlignY=62" width="100%" alt="See you on the Grand Line" />
+  <!-- 9. Crisp Pixel Frame -->
+  <rect x="2" y="2" width="896" height="276" fill="none" stroke="#3B4D3B" stroke-width="4" shape-rendering="crispEdges" />
+</svg>
